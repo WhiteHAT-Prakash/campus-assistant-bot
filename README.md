@@ -42,6 +42,19 @@ campus-assistant-bot/
 
 ---
 
+## 📸 Previews & Screenshots
+
+### 1. Welcome Landing Interface
+![Welcome Screen](frontend/assets/initial_view_1781355333685.png)
+
+### 2. Context-Aware Query Response
+![Context Fee Response](frontend/assets/fee_response_1781355383222.png)
+
+### 3. Admin Analytics Dashboard
+![Admin Dashboard](frontend/assets/admin_dashboard_transcript_1781355413561.png)
+
+---
+
 ## 🗄️ Database Schemas (Simulated MongoDB)
 
 ### Conversations Collection (`conversations.json`)
