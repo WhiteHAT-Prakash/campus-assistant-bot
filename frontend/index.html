@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura - Campus Assistant Chatbot</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Gradients -->
+  <div class="glow-bg glow-purple"></div>
+  <div class="glow-bg glow-blue"></div>
+
+  <!-- Header Navigation -->
+  <header class="app-header">
+    <div class="header-logo">
+      <div class="logo-icon">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <div class="logo-text">
+        <h1>Aura</h1>
+        <span>Campus Assistant</span>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button id="nav-chat" class="nav-btn active" onclick="switchTab('chat')">
+        <i class="fa-regular fa-comments"></i> Chat Agent
+      </button>
+      <button id="nav-admin" class="nav-btn" onclick="switchTab('admin')">
+        <i class="fa-solid fa-chart-line"></i> Admin Dashboard
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+
+    <!-- TAB 1: CHAT CLIENT -->
+    <section id="chat-section" class="tab-content active-content">
+      <div class="chat-grid">
+        
+        <!-- Sidebar: Assistant Info Card -->
+        <div class="sidebar-card">
+          <div class="assistant-profile">
+            <div class="assistant-avatar-large">
+              <i class="fa-solid fa-robot"></i>
+              <span class="pulse-dot"></span>
+            </div>
+            <h2>Meet Aura</h2>
+            <p class="profile-subtitle">Smart Campus Assistant</p>
+            <p class="profile-desc">
+              I am here to help you navigate campus life, admissions, courses, fee structures, and placement details.
+            </p>
+          </div>
+
+          <div class="info-list">
+            <div class="info-item">
+              <span class="info-icon"><i class="fa-solid fa-clock"></i></span>
+              <div class="info-details">
+                <strong>Availability</strong>
+                <span>24/7 Virtual Support</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon"><i class="fa-solid fa-shield-halved"></i></span>
+              <div class="info-details">
+                <strong>Version</strong>
+                <span>v2.1 (Context-Aware)</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon"><i class="fa-solid fa-database"></i></span>
+              <div class="info-details">
+                <strong>Database Status</strong>
+                <span>Connected (Simulated DB)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Chat Widget -->
+        <div class="chat-card">
+          <!-- Chat Window Header -->
+          <div class="chat-card-header">
+            <div class="chat-status-info">
+              <div class="assistant-avatar-small">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div>
+                <h3>Aura Bot</h3>
+                <div class="status-indicator">
+                  <span class="status-dot"></span>
+                  <span class="status-text">Online</span>
+                </div>
+              </div>
+            </div>
+            <div class="chat-actions">
+              <button id="reset-chat-btn" title="Restart Chat" onclick="restartSession()">
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Chat Messages Scroll Container -->
+          <div id="chat-messages" class="chat-messages-container">
+            <!-- Messages will be dynamically appended here -->
+          </div>
+
+          <!-- Suggestion Chips Container -->
+          <div class="suggestions-container">
+            <span class="suggestions-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Try asking:</span>
+            <div class="chips-scroll">
+              <button class="chip" onclick="sendSuggestion('What courses are available?')">Courses Info</button>
+              <button class="chip" onclick="sendSuggestion('When is admission?')">Admission Deadlines</button>
+              <button class="chip" onclick="sendSuggestion('How much do they cost?')">Course Fees</button>
+              <button class="chip" onclick="sendSuggestion('What placements do you have?')">Placement Records</button>
+              <button class="chip" onclick="sendSuggestion('Tell me about hostel facilities')">Hostel Facilities</button>
+            </div>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <div class="chat-input-bar">
+            <div class="input-wrapper">
+              <input type="text" id="chat-input" placeholder="Type a message or click suggestion chips..." autocomplete="off" onkeydown="handleInputKeydown(event)">
+              <button id="voice-btn" class="input-icon-btn" title="Simulate Voice Input" onclick="toggleVoiceMock()">
+                <i class="fa-solid fa-microphone"></i>
+              </button>
+            </div>
+            <button id="send-btn" class="send-message-btn" onclick="submitMessage()">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: ADMIN ANALYTICS DASHBOARD -->
+    <section id="admin-section" class="tab-content">
+      <!-- KPI Stats Row -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon icon-cyan"><i class="fa-solid fa-message"></i></div>
+          <div class="kpi-info">
+            <span class="kpi-title">Total Sessions</span>
+            <h3 id="stat-sessions">0</h3>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon icon-green"><i class="fa-solid fa-smile"></i></div>
+          <div class="kpi-info">
+            <span class="kpi-title">User Satisfaction</span>
+            <h3 id="stat-satisfaction">0%</h3>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon icon-yellow"><i class="fa-solid fa-hourglass-half"></i></div>
+          <div class="kpi-info">
+            <span class="kpi-title">Avg. Session Duration</span>
+            <h3 id="stat-duration">0s</h3>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon icon-purple"><i class="fa-solid fa-brain"></i></div>
+          <div class="kpi-info">
+            <span class="kpi-title">Knowledge Intents</span>
+            <h3 id="stat-intents">10</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Split View -->
+      <div class="dashboard-grid">
+        
+        <!-- Left: Search & Conversations Table -->
+        <div class="dashboard-card main-table-card">
+          <div class="card-header-dashboard">
+            <h2><i class="fa-solid fa-history"></i> Chat History Logs</h2>
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="dashboard-search" placeholder="Search by message keyword or ID..." onkeyup="filterConversations()">
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="session-table">
+              <thead>
+                <tr>
+                  <th>Session ID</th>
+                  <th>Date & Time</th>
+                  <th>Messages</th>
+                  <th>Duration</th>
+                  <th>Satisfaction</th>
+                </tr>
+              </thead>
+              <tbody id="session-table-body">
+                <!-- Session list populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Log Viewer / Transcript Inspector -->
+        <div class="dashboard-card transcript-viewer-card">
+          <div class="card-header-dashboard">
+            <h2><i class="fa-solid fa-file-invoice"></i> Transcript Inspector</h2>
+            <span class="selected-session-badge" id="active-session-id">No Session Selected</span>
+          </div>
+          <div class="transcript-placeholder" id="transcript-placeholder">
+            <i class="fa-solid fa-arrow-left"></i>
+            <p>Select a conversation row from the list to inspect the dialog trace, NLU confidence scores, and user satisfaction details.</p>
+          </div>
+          <div class="transcript-chat-container hidden" id="transcript-chat-container">
+            <div id="transcript-messages" class="transcript-messages-wrapper">
+              <!-- Dynamically populated chat log -->
+            </div>
+            <div class="transcript-details" id="transcript-metadata">
+              <!-- Metadata display -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Aura Chatbot Assignment &copy; 2026. Made with ❤️ for College Project Submission.</p>
+  </footer>
+
+  <!-- App Logic script -->
+  <script src="script.js"></script>
+</body>
+</html>
