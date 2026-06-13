@@ -2,10 +2,10 @@
   "name": "campus-assistant-bot",
   "version": "1.0.0",
   "description": "Premium glassmorphic Campus Assistant Chatbot with Node.js and local database storage.",
-  "main": "backend/server.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node backend/server.js",
-    "dev": "node backend/server.js"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
   "keywords": [
     "chatbot",

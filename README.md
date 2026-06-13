@@ -2,7 +2,7 @@
 
 Aura is a professional, context-aware Campus Assistant Chatbot developed as a Node.js college assignment. It features a sleek glassmorphic user interface and an interactive Admin Analytics Dashboard. 
 
-To ensure seamless installation and execution on Windows machines, this application uses a lightweight local JSON-based document store that mirrors MongoDB's schema and API operations.
+To ensure seamless installation and execution on Windows machines, this application uses a lightweight local JSON-based document store that mirrors MongoDB's schema and API operations, running entirely from a unified `server.js` file.
 
 ---
 
@@ -22,29 +22,22 @@ To ensure seamless installation and execution on Windows machines, this applicat
 
 ## 📂 Code Structure
 
+This project is structured simply and cleanly, making it perfect for academic submission and easy execution:
+
 ```
 campus-assistant-bot/
-├── backend/
-│   ├── server.js                 # Express Application Entrypoint
-│   ├── config/
-│   │   └── db.js                 # Simulated JSON MongoDB Controller
-│   ├── controllers/
-│   │   ├── chatController.js     # /api/chat routing controller
-│   │   └── conversationController.js # /api/conversation details & feedback
-│   ├── routes/
-│   │   ├── chatRoutes.js         # Chat route configuration
-│   │   └── conversationRoutes.js # History and feedback route configurations
-│   └── utils/
-│       ├── intentMatcher.js      # Token matching and context-aware NLU
-│       └── responseGenerator.js  # Dynamic response picker
+├── server.js                 # Unified Backend Engine (Express, Simulated DB, NLU, & Routing)
 ├── frontend/
-│   ├── index.html                # Unified Chat and Dashboard Interface
-│   ├── styles.css                # Custom glassmorphic styling
-│   └── script.js                 # Frontend network and component logic
-├── package.json                  # Dependencies (Express, CORS, Dotenv)
-├── .env                          # Local environment settings
-├── .gitignore                    # Ignored folders (node_modules, local data)
-└── README.md                     # Documentation
+│   ├── index.html            # Unified Chat and Dashboard Interface
+│   ├── styles.css            # Custom glassmorphic styling
+│   └── script.js             # Frontend network and component logic
+├── data/                     # Local Database JSON Store (Generated on first run)
+│   ├── conversations.json    # Saved chat session logs and ratings
+│   └── intents.json          # Seeded NLU intents and pattern responses
+├── package.json              # App scripts and dependencies (Express, CORS, Dotenv)
+├── .env                      # Local environment settings
+├── .gitignore                # Git ignore configuration
+└── README.md                 # Project Documentation
 ```
 
 ---
@@ -144,10 +137,6 @@ campus-assistant-bot/
     "comment": "Very detailed instructions, thank you!"
   }
   ```
-* **Success Response (200 OK)**:
-  ```json
-  { "success": true, "message": "Feedback stored successfully" }
-  ```
 
 ### 4. Fetch Capabilities
 * **URL**: `GET /api/intents`
@@ -167,7 +156,6 @@ campus-assistant-bot/
    ```bash
    npm install
    ```
-   *(On Windows systems blocking script execution, run `npm.cmd install`)*
 3. **Launch Server**:
    Run the development script:
    ```bash
